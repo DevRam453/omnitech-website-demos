@@ -116,6 +116,22 @@ nav a:hover {
   color: white;
 }
 
+.hero-logo-card {
+  width: min(360px, 64vw);
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.hero-logo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .eyebrow,
 .demo-type {
   margin: 0;
