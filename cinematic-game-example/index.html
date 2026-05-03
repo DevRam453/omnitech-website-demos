@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Night Arcade | Cinematic Landing Page Demo</title>
+    <meta
+      name="description"
+      content="A cinematic entertainment landing page demo with animated hero, bold typography, game cards, and event-style calls to action."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <a class="logo" href="#top">Night Arcade</a>
+      <nav aria-label="Primary navigation">
+        <a href="#worlds">Worlds</a>
+        <a href="#passes">Passes</a>
+        <a href="#launch">Launch</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Cinematic gaming website demo</p>
+          <h1 id="hero-title">Enter the neon afterworld</h1>
+          <p>
+            A dramatic entertainment landing page style for games, launches,
+            esports events, festivals, creators, and bold product campaigns.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#worlds">Explore worlds</a>
+            <a class="button ghost" href="#launch">Join waitlist</a>
+          </div>
+        </div>
+        <div class="hud-panel" aria-label="Live launch status">
+          <span>Launch sequence</span>
+          <strong id="launchPercent">68%</strong>
+          <div class="meter"><span></span></div>
+        </div>
+      </section>
+
+      <section class="worlds" id="worlds" aria-labelledby="worlds-title">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive showcase</p>
+          <h2 id="worlds-title">Choose your world</h2>
+        </div>
+
+        <div class="world-grid">
+          <article class="world-card active" data-world="rift">
+            <span>01</span>
+            <h3>Rift City</h3>
+            <p>Rain-slick streets, synth combat, vertical rooftops, and midnight races.</p>
+          </article>
+          <article class="world-card" data-world="temple">
+            <span>02</span>
+            <h3>Solar Temple</h3>
+            <p>Ancient machines, golden arenas, puzzle chambers, and boss trials.</p>
+          </article>
+          <article class="world-card" data-world="void">
+            <span>03</span>
+            <h3>Void Harbor</h3>
+            <p>Low-gravity raids, drifting ships, strange signals, and co-op missions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature-band" id="passes" aria-label="Feature highlights">
+        <article>
+          <strong>3</strong>
+          <span>Launch worlds</span>
+        </article>
+        <article>
+          <strong>12</strong>
+          <span>Event missions</span>
+        </article>
+        <article>
+          <strong>24h</strong>
+          <span>Early access pass</span>
+        </article>
+      </section>
+
+      <section class="launch" id="launch" aria-labelledby="launch-title">
+        <div>
+          <p class="eyebrow">Client use case</p>
+          <h2 id="launch-title">Built for hype, launches, and conversions</h2>
+          <p>
+            This style works for game websites, event reveals, creator drops,
+            cinematic product launches, music campaigns, and bold portfolios.
+          </p>
+        </div>
+        <form class="waitlist-form" id="waitlistForm">
+          <label>
+            Player name
+            <input id="playerName" type="text" placeholder="Your alias" required />
+          </label>
+          <label>
+            Email
+            <input id="playerEmail" type="email" placeholder="you@example.com" required />
+          </label>
+          <button class="button primary" type="submit">Request early access</button>
+          <p id="waitlistMessage" aria-live="polite">Demo form: no signup is sent anywhere.</p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ember & Olive | Interactive Restaurant Menu</title>
+    <meta
+      name="description"
+      content="An interactive restaurant website example with menu filters, favorites, order preview, and reservations."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Ember and Olive home">
+        <span>Ember</span>
+        <span>& Olive</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Seasonal Mediterranean dining</p>
+          <h1 id="hero-title">Ember & Olive</h1>
+          <p>
+            A restaurant website concept with a filterable menu, favorites list,
+            live order preview, and a reservation flow built for mobile guests.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#menu">Explore menu</a>
+            <a class="button secondary" href="#reserve">Book a table</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-band" aria-label="Restaurant highlights">
+        <article>
+          <strong>Tonight</strong>
+          <span>Wood-fired sea bass, saffron rice, and citrus herb oil</span>
+        </article>
+        <article>
+          <strong>Dietary</strong>
+          <span>Vegetarian, vegan, gluten-free, and high-protein filters</span>
+        </article>
+        <article>
+          <strong>Service</strong>
+          <span>Dinner 17:00-22:30, tasting menu available until 20:30</span>
+        </article>
+      </section>
+
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive menu</p>
+          <h2 id="menu-title">Choose dishes by mood, diet, or course</h2>
+        </div>
+
+        <div class="menu-shell">
+          <aside class="filter-panel" aria-label="Menu filters">
+            <div>
+              <label for="searchInput">Search dishes</label>
+              <input id="searchInput" type="search" placeholder="pasta, citrus, vegan..." />
+            </div>
+
+            <div>
+              <p class="control-label">Course</p>
+              <div class="chip-group" id="courseFilters" aria-label="Course filters">
+                <button class="chip active" type="button" data-course="all">All</button>
+                <button class="chip" type="button" data-course="starter">Starters</button>
+                <button class="chip" type="button" data-course="main">Mains</button>
+                <button class="chip" type="button" data-course="dessert">Dessert</button>
+                <button class="chip" type="button" data-course="drink">Drinks</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="control-label">Diet</p>
+              <div class="toggle-list">
+                <label><input type="checkbox" value="vegetarian" /> Vegetarian</label>
+                <label><input type="checkbox" value="vegan" /> Vegan</label>
+                <label><input type="checkbox" value="gluten-free" /> Gluten-free</label>
+                <label><input type="checkbox" value="high-protein" /> High protein</label>
+              </div>
+            </div>
+
+            <div class="order-card">
+              <p class="control-label">Favorites</p>
+              <ul id="orderList"></ul>
+              <div class="order-total">
+                <span>Total preview</span>
+                <strong id="orderTotal">$0</strong>
+              </div>
+              <button class="button secondary full" id="clearOrder" type="button">Clear</button>
+            </div>
+          </aside>
+
+          <div>
+            <div class="menu-status">
+              <span id="resultCount">0 dishes</span>
+              <span>Tap a dish to add it to favorites</span>
+            </div>
+            <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reserve-section" id="reserve" aria-labelledby="reserve-title">
+        <div class="reserve-copy">
+          <p class="eyebrow">Reservations</p>
+          <h2 id="reserve-title">Book a table in under a minute</h2>
+          <p>
+            This demo shows the kind of booking experience restaurants, salons,
+            clinics, studios, and venues can use to turn visitors into customers.
+          </p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <label>
+            Name
+            <input id="guestName" type="text" placeholder="Guest name" required />
+          </label>
+          <label>
+            Date
+            <input id="bookingDate" type="date" required />
+          </label>
+          <label>
+            Time
+            <select id="bookingTime" required>
+              <option value="">Select time</option>
+              <option>17:30</option>
+              <option>18:00</option>
+              <option>18:30</option>
+              <option>19:00</option>
+              <option>19:30</option>
+              <option>20:00</option>
+              <option>20:30</option>
+              <option>21:00</option>
+            </select>
+          </label>
+          <label>
+            Guests
+            <input id="guestCount" type="number" min="1" max="12" value="2" required />
+          </label>
+          <label class="wide">
+            Occasion
+            <select id="occasion">
+              <option>Casual dinner</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business meal</option>
+              <option>Tasting menu</option>
+            </select>
+          </label>
+          <button class="button primary wide" type="submit">Request reservation</button>
+          <p class="booking-message wide" id="bookingMessage" aria-live="polite">
+            Demo form: no reservation is sent anywhere.
+          </p>
+        </form>
+      </section>
+
+      <section class="visit-section" id="visit" aria-labelledby="visit-title">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-title">Designed to convert browsing into booking</h2>
+        </div>
+        <div class="visit-grid">
+          <article>
+            <span>01</span>
+            <h3>Menu discovery</h3>
+            <p>Guests filter fast, see dietary tags clearly, and build confidence before they visit.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Booking flow</h3>
+            <p>The reservation panel captures the essentials without forcing users through a clumsy form.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Business ready</h3>
+            <p>This pattern adapts well for restaurants, venues, retreats, salons, and private events.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

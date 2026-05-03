@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoonPup | Memecoin Landing Page Demo</title>
+    <meta
+      name="description"
+      content="A playful memecoin front-end landing page demo with token-style sections, roadmap, community CTA, and disclaimer copy."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top">MoonPup</a>
+      <nav aria-label="MoonPup sections">
+        <a href="#token">Token</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#community">Community</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" aria-hidden="true">
+          <div class="coin">MP</div>
+          <span class="spark spark-one"></span>
+          <span class="spark spark-two"></span>
+          <span class="spark spark-three"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Memecoin front-end demo</p>
+          <h1 id="hero-title">Playful crypto landing pages without the chaos</h1>
+          <p>
+            A high-energy front-end website style for meme tokens, crypto
+            communities, launch pages, NFT projects, and Web3 campaigns.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#community">Join community</a>
+            <a class="button secondary" href="#token">View token layout</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Token ticker demo">
+        <span>$MOONPUP</span>
+        <span>Community first</span>
+        <span>Front-end demo only</span>
+        <span>No financial advice</span>
+      </section>
+
+      <section class="token" id="token" aria-labelledby="token-title">
+        <div class="section-heading">
+          <p class="eyebrow">Token page sections</p>
+          <h2 id="token-title">Everything a memecoin page needs to explain clearly</h2>
+        </div>
+        <div class="token-grid">
+          <article>
+            <span>01</span>
+            <h3>Hero + CTA</h3>
+            <p>Bold name, mascot/coin visual, social links, and clear calls to action.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Tokenomics</h3>
+            <p>Supply, tax, liquidity, chain, and contract-address display sections.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Roadmap</h3>
+            <p>Phase-based project story for launch, community, listings, and content.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Risk Copy</h3>
+            <p>Responsible disclaimers so the page does not make misleading profit claims.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Example token details">
+        <article>
+          <span>Supply</span>
+          <strong>1B</strong>
+        </article>
+        <article>
+          <span>Tax</span>
+          <strong>0%</strong>
+        </article>
+        <article>
+          <span>Chain</span>
+          <strong>ETH</strong>
+        </article>
+        <article>
+          <span>Status</span>
+          <strong>Demo</strong>
+        </article>
+      </section>
+
+      <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap layout</p>
+          <h2 id="roadmap-title">A launch story buyers can understand fast</h2>
+        </div>
+        <div class="steps">
+          <article><span>Phase 1</span><p>Brand, website, socials, community launch.</p></article>
+          <article><span>Phase 2</span><p>Content push, memes, community events, analytics.</p></article>
+          <article><span>Phase 3</span><p>Listings, partnerships, creator campaigns, merch concepts.</p></article>
+        </div>
+      </section>
+
+      <section class="community" id="community" aria-labelledby="community-title">
+        <div>
+          <p class="eyebrow">Community CTA</p>
+          <h2 id="community-title">Built for attention, clarity, and trust</h2>
+          <p>
+            OMNITech can build the front-end website. Smart contracts, token
+            creation, financial advice, and trading promises are not included.
+          </p>
+        </div>
+        <form class="notify-form" id="notifyForm">
+          <label>
+            Project email
+            <input id="projectEmail" type="email" placeholder="founder@example.com" required />
+          </label>
+          <button class="button primary" type="submit">Request this style</button>
+          <p id="formMessage" aria-live="polite">Demo form: no message is sent anywhere.</p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

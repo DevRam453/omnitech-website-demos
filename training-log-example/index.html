@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseLog | Training Tracker Demo</title>
+    <meta
+      name="description"
+      content="An interactive fitness training log demo with workout entry, progress stats, filters, and weekly visualizations."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="PulseLog navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark">P</span>
+        <span>PulseLog</span>
+      </a>
+      <nav aria-label="Dashboard sections">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#log">Log workout</a>
+        <a href="#history">History</a>
+      </nav>
+    </aside>
+
+    <main id="top" class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Fitness dashboard demo</p>
+          <h1 id="page-title">Training progress, logged beautifully</h1>
+          <p>
+            A client-ready example for gyms, coaches, fitness creators, wellness
+            brands, or personal training programs.
+          </p>
+        </div>
+        <div class="hero-card">
+          <span>Weekly consistency</span>
+          <strong id="heroConsistency">71%</strong>
+          <div class="meter"><span id="heroMeter"></span></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="dashboard" aria-label="Training statistics">
+        <article>
+          <span>Total sessions</span>
+          <strong id="totalSessions">0</strong>
+        </article>
+        <article>
+          <span>Minutes trained</span>
+          <strong id="totalMinutes">0</strong>
+        </article>
+        <article>
+          <span>Calories</span>
+          <strong id="totalCalories">0</strong>
+        </article>
+        <article>
+          <span>Current streak</span>
+          <strong id="streakDays">0 days</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form class="log-card" id="workoutForm" aria-labelledby="log-title">
+          <div class="card-heading">
+            <p class="eyebrow">New entry</p>
+            <h2 id="log-title">Log a workout</h2>
+          </div>
+
+          <label>
+            Workout type
+            <select id="workoutType" required>
+              <option>Strength</option>
+              <option>Run</option>
+              <option>Cycling</option>
+              <option>Mobility</option>
+              <option>Yoga</option>
+              <option>HIIT</option>
+            </select>
+          </label>
+          <label>
+            Duration
+            <input id="duration" type="number" min="5" max="240" value="45" required />
+          </label>
+          <label>
+            Intensity
+            <select id="intensity" required>
+              <option>Easy</option>
+              <option selected>Moderate</option>
+              <option>Hard</option>
+              <option>Max effort</option>
+            </select>
+          </label>
+          <label>
+            Calories
+            <input id="calories" type="number" min="20" max="2000" value="360" required />
+          </label>
+          <label class="wide">
+            Notes
+            <textarea id="notes" rows="4" placeholder="How did it feel? Any PRs, aches, wins, or focus points?"></textarea>
+          </label>
+          <button class="primary wide" type="submit">Add workout</button>
+          <p class="form-message wide" id="formMessage" aria-live="polite">
+            Demo tracker: entries are saved in this browser only.
+          </p>
+        </form>
+
+        <section class="chart-card" aria-labelledby="chart-title">
+          <div class="card-heading">
+            <p class="eyebrow">This week</p>
+            <h2 id="chart-title">Training load</h2>
+          </div>
+          <div class="chart" id="weekChart" aria-label="Weekly workout minutes chart"></div>
+          <div class="goal-panel">
+            <div>
+              <span>Weekly goal</span>
+              <strong id="weeklyGoalText">240 min</strong>
+            </div>
+            <label>
+              Adjust goal
+              <input id="weeklyGoal" type="range" min="120" max="600" value="240" step="30" />
+            </label>
+          </div>
+        </section>
+      </section>
+
+      <section class="history-section" id="history" aria-labelledby="history-title">
+        <div class="history-top">
+          <div>
+            <p class="eyebrow">Workout history</p>
+            <h2 id="history-title">Recent sessions</h2>
+          </div>
+          <div class="filters" aria-label="Workout history filters">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="Strength">Strength</button>
+            <button class="filter" type="button" data-filter="Run">Run</button>
+            <button class="filter" type="button" data-filter="Mobility">Mobility</button>
+          </div>
+        </div>
+        <div class="session-list" id="sessionList"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
