@@ -11,4 +11,5 @@ Portfolio hub and static front-end demos for OMNITech service listings.
 - OMNI Motion Kit
 - Memecoin website examples
 
-Open `portfolio.html` to view the main hub.
+Open `index.html` to view the main hub. The original frequency player demo is
+available in `frequency-player-example/`.

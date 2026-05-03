@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resonance Room | Therapeutic Frequency Player</title>
+    <meta
+      name="description"
+      content="A gentle browser-based frequency player with research-informed listening presets, binaural beats, timers, and safe-volume guidance."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="auth-screen" aria-labelledby="auth-title">
+        <div class="auth-copy">
+          <p class="eyebrow">Member access</p>
+          <h1 id="auth-title">Tune in with your own listening space</h1>
+          <p>
+            Save your favorite therapeutic frequencies, build repeatable sound
+            rituals, and return to your preferred volume and timer settings.
+          </p>
+        </div>
+
+        <div class="auth-card" aria-label="Sign up or log in">
+          <div class="auth-tabs" role="tablist" aria-label="Account mode">
+            <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true">
+              Login
+            </button>
+            <button class="auth-tab" id="signupTab" type="button" role="tab" aria-selected="false">
+              Sign up
+            </button>
+          </div>
+
+          <form id="authForm" class="auth-form">
+            <label class="signup-only hidden">
+              Name
+              <input id="nameInput" type="text" autocomplete="name" placeholder="Your name" />
+            </label>
+            <label>
+              Email
+              <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" autocomplete="current-password" placeholder="8+ characters" required minlength="8" />
+            </label>
+            <label class="check-row">
+              <input id="rememberInput" type="checkbox" />
+              <span>Remember this device</span>
+            </label>
+            <button class="primary" id="authSubmit" type="submit">Login</button>
+          </form>
+
+          <p id="authMessage" class="auth-message" aria-live="polite">
+            Demo account page: no password is saved or sent anywhere.
+          </p>
+          <button class="ghost continue-button" id="continueButton" type="button">
+            Continue to frequencies
+          </button>
+        </div>
+      </section>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Research-informed sound sessions</p>
+          <h1 id="page-title">Resonance Room</h1>
+          <p>
+            Choose a pure tone, binaural beat, or softened noise bed for calm,
+            focus, sleep preparation, and mindful listening. This is a wellness
+            tool, not medical treatment.
+          </p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="waveCanvas" width="720" height="420"></canvas>
+          <div class="orbital orbital-one"></div>
+          <div class="orbital orbital-two"></div>
+        </div>
+      </section>
+
+      <section class="player-band" aria-label="Frequency player">
+        <div class="now-playing">
+          <p class="label">Now tuned to</p>
+          <h2 id="selectedName">432 Hz Grounding</h2>
+          <p id="selectedSummary">
+            Often studied as an alternate music tuning; early pilot studies
+            suggest possible relaxation and sleep-support effects.
+          </p>
+        </div>
+
+        <div class="controls" aria-label="Playback controls">
+          <button class="primary" id="playButton" type="button">Play</button>
+          <button class="ghost" id="stopButton" type="button">Stop</button>
+          <label>
+            Volume
+            <input id="volume" type="range" min="0" max="0.45" value="0.14" step="0.01" />
+          </label>
+          <label>
+            Timer
+            <select id="timer">
+              <option value="0">No timer</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+              <option value="1200">20 min</option>
+              <option value="1800">30 min</option>
+            </select>
+          </label>
+          <p id="timeLeft" class="time-left" aria-live="polite">Ready</p>
+        </div>
+
+        <div class="custom-panel">
+          <div>
+            <p class="label">Custom pure tone</p>
+            <p class="fine-print">Set any comfortable audible tone from 40 to 1000 Hz.</p>
+          </div>
+          <label>
+            Frequency
+            <input id="customFrequency" type="number" min="40" max="1000" value="432" />
+          </label>
+          <button class="ghost" id="customButton" type="button">Tune</button>
+        </div>
+      </section>
+
+      <section class="preset-grid" aria-label="Frequency presets">
+        <article class="preset active" data-preset="432">
+          <div>
+            <p class="freq">432 Hz</p>
+            <h3>Grounding</h3>
+          </div>
+          <p>Associated with relaxation in small music-tuning studies.</p>
+        </article>
+        <article class="preset" data-preset="174">
+          <div>
+            <p class="freq">174 Hz</p>
+            <h3>Comfort</h3>
+          </div>
+          <p>Claimed in Solfeggio traditions to support ease, safety, and physical comfort.</p>
+        </article>
+        <article class="preset" data-preset="285">
+          <div>
+            <p class="freq">285 Hz</p>
+            <h3>Repair</h3>
+          </div>
+          <p>Traditionally claimed for restoration, body awareness, and recovery rituals.</p>
+        </article>
+        <article class="preset" data-preset="396">
+          <div>
+            <p class="freq">396 Hz</p>
+            <h3>Release</h3>
+          </div>
+          <p>Claimed to help release fear or guilt and support grounding practices.</p>
+        </article>
+        <article class="preset" data-preset="417">
+          <div>
+            <p class="freq">417 Hz</p>
+            <h3>Change</h3>
+          </div>
+          <p>Claimed to support transition, emotional clearing, and fresh starts.</p>
+        </article>
+        <article class="preset" data-preset="528">
+          <div>
+            <p class="freq">528 Hz</p>
+            <h3>Ease</h3>
+          </div>
+          <p>Explored in a small study for short-term stress physiology changes.</p>
+        </article>
+        <article class="preset" data-preset="639">
+          <div>
+            <p class="freq">639 Hz</p>
+            <h3>Connection</h3>
+          </div>
+          <p>Claimed to support compassion, relationship harmony, and heart-centered practice.</p>
+        </article>
+        <article class="preset" data-preset="741">
+          <div>
+            <p class="freq">741 Hz</p>
+            <h3>Clarity</h3>
+          </div>
+          <p>Claimed for clear expression, problem solving, and cleansing rituals.</p>
+        </article>
+        <article class="preset" data-preset="852">
+          <div>
+            <p class="freq">852 Hz</p>
+            <h3>Intuition</h3>
+          </div>
+          <p>Claimed to support intuition, inner listening, and spiritual balance.</p>
+        </article>
+        <article class="preset" data-preset="963">
+          <div>
+            <p class="freq">963 Hz</p>
+            <h3>Stillness</h3>
+          </div>
+          <p>Claimed for crown-chakra meditation, unity, and contemplative awareness.</p>
+        </article>
+        <article class="preset" data-preset="111">
+          <div>
+            <p class="freq">111 Hz</p>
+            <h3>Reset</h3>
+          </div>
+          <p>Used by some sound-healing practitioners for calm, focus, and body resonance.</p>
+        </article>
+        <article class="preset" data-preset="136">
+          <div>
+            <p class="freq">136.1 Hz</p>
+            <h3>Om Tone</h3>
+          </div>
+          <p>Associated with the Om or Earth-year tone in some meditative tuning systems.</p>
+        </article>
+        <article class="preset" data-preset="schumann">
+          <div>
+            <p class="freq">7.83 Hz beat</p>
+            <h3>Schumann</h3>
+          </div>
+          <p>A binaural approximation of the Schumann resonance, claimed for grounding.</p>
+        </article>
+        <article class="preset" data-preset="alpha">
+          <div>
+            <p class="freq">10 Hz beat</p>
+            <h3>Alpha Calm</h3>
+          </div>
+          <p>Binaural alpha-range beat for relaxed alertness. Headphones required.</p>
+        </article>
+        <article class="preset" data-preset="theta">
+          <div>
+            <p class="freq">6 Hz beat</p>
+            <h3>Theta Drift</h3>
+          </div>
+          <p>Binaural theta-range beat for meditation or wind-down sessions.</p>
+        </article>
+        <article class="preset" data-preset="delta">
+          <div>
+            <p class="freq">3 Hz beat</p>
+            <h3>Delta Rest</h3>
+          </div>
+          <p>Binaural low-frequency beat often used in sleep-preparation tracks.</p>
+        </article>
+        <article class="preset" data-preset="gamma">
+          <div>
+            <p class="freq">40 Hz</p>
+            <h3>Gamma Focus</h3>
+          </div>
+          <p>Experimental gamma stimulation frequency; best for short, alert sessions.</p>
+        </article>
+        <article class="preset" data-preset="pink">
+          <div>
+            <p class="freq">Pink noise</p>
+            <h3>Soft Masking</h3>
+          </div>
+          <p>Balanced noise with less high-frequency edge than white noise.</p>
+        </article>
+        <article class="preset" data-preset="brown">
+          <div>
+            <p class="freq">Brown noise</p>
+            <h3>Deep Masking</h3>
+          </div>
+          <p>Lower, warmer noise for covering distracting environmental sounds.</p>
+        </article>
+      </section>
+
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div>
+          <p class="eyebrow">Evidence notes</p>
+          <h2 id="evidence-title">Use it as a supportive listening ritual</h2>
+        </div>
+        <div class="evidence-list">
+          <p>
+            Binaural beats are an auditory illusion: each ear receives a slightly
+            different tone, and the brain perceives the difference as a beat.
+            Research is promising but inconsistent, so effects vary by person.
+          </p>
+          <p>
+            432 Hz and 528 Hz have small pilot-study support, but they should be
+            treated as experimental wellness sounds rather than proven cures.
+          </p>
+          <p>
+            Solfeggio, chakra-style, and Schumann-inspired frequencies are
+            included because people commonly claim listening benefits from them.
+            Those specific claims are traditional or anecdotal, and strong
+            medical claims are not scientifically established.
+          </p>
+          <p>
+            Keep volume comfortable, especially with headphones. Health guidance
+            often warns against long exposure around 85 dB or higher.
+          </p>
+        </div>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Research consulted</h2>
+        <ul>
+          <li>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548/" target="_blank" rel="noreferrer">
+              2023 systematic review on binaural beats and brain oscillatory activity
+            </a>
+          </li>
+          <li>
+            <a href="https://www.sleepfoundation.org/noise-and-sleep/binaural-beats" target="_blank" rel="noreferrer">
+              Sleep Foundation overview of binaural beats for sleep
+            </a>
+          </li>
+          <li>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/31031095/" target="_blank" rel="noreferrer">
+              432 Hz versus 440 Hz pilot study
+            </a>
+          </li>
+          <li>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8023109/" target="_blank" rel="noreferrer">
+              432 Hz sleep pilot study in spinal cord injury patients
+            </a>
+          </li>
+          <li>
+            <a href="https://www.scirp.org/journal/paperabs?paperid=87146" target="_blank" rel="noreferrer">
+              528 Hz endocrine and autonomic nervous system pilot study
+            </a>
+          </li>
+          <li>
+            <a href="https://www.health.harvard.edu/staying-healthy/can-white-noise-really-help-you-sleep-better" target="_blank" rel="noreferrer">
+              Harvard Health on white noise, sleep, and safe listening
+            </a>
+          </li>
+          <li>
+            <a href="https://www.broadinstitute.org/publications/broad1372381" target="_blank" rel="noreferrer">
+              Broad Institute listing for 40 Hz light and sound gamma-response research
+            </a>
+          </li>
+          <li>
+            <a href="https://health.clevelandclinic.org/sound-bath" target="_blank" rel="noreferrer">
+              Cleveland Clinic overview of sound baths and limited evidence
+            </a>
+          </li>
+          <li>
+            <a href="https://healthfeedback.org/claimreview/no-evidence-support-claim-solfeggio-frequencies-remove-toxins-from-body/" target="_blank" rel="noreferrer">
+              Health Feedback review of unsupported Solfeggio medical claims
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
